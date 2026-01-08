@@ -1,0 +1,168 @@
+/* Alapbeállítások */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    /* A háttérkép beállítása - győződj meg róla, hogy a képfájl ott van a mappában */
+    background-image: url('hatter.jpg');
+    background-repeat: repeat;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* Fő tároló konténer (Flexbox a 3 oszlophoz) */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1200px; /* Hogy ne legyen túl széles nagy képernyőn */
+    margin: 0 auto;    /* Középre igazítás */
+    background-color: #ffffe6; /* Az oszlopok közös háttérszíne */
+}
+
+/* --- FEJLÉC --- */
+header {
+    background-color: #1f7a7a;
+    font-family: 'Risque', cursive;
+    color: #ffffe6;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+header h1 {
+    text-align: center;
+    margin: 30px auto; /* 30px alsó-felső margó, vízszintesen középre */
+    width: 80%;
+    font-size: 400%;
+    font-weight: normal;
+}
+
+/* --- BAL OLDALI MENÜ (NAV) --- */
+nav {
+    flex: 1; /* Arányos szélesség (keskenyebb) */
+    padding: 10px;
+    background-color: #ffffe6;
+    overflow: hidden;
+    min-width: 150px;
+}
+
+nav a {
+    display: block; /* Egymás alá kerüljenek */
+    text-decoration: none;
+    color: black;
+    padding: 5px;
+    margin: 5px 22px 5px 5px; /* Jobb oldali behúzás a feladat szerint */
+    font-family: 'Risque', cursive; /* A képen a menü is díszes betűvel van */
+}
+
+nav a:hover {
+    background-image: url('menu.png'); /* Ha van ilyen képed */
+    background-color: #1f7a7a;
+    color: #ffffe6;
+    background-repeat: no-repeat;
+}
+
+/* --- KÖZÉPSŐ TARTALOM (MAIN) --- */
+main {
+    flex: 3; /* Arányos szélesség (szélesebb) */
+    background-color: #ffffe6;
+    font-family: 'Risque', cursive;
+    padding: 0;
+}
+
+section {
+    /* Pontozott keret balra és jobbra */
+    border-left: 2px dotted #1f7a7a;
+    border-right: 2px dotted #1f7a7a;
+    padding: 10px 15px;
+    height: 100%; /* Hogy végigérjen a keret */
+}
+
+/* Címsorok formázása */
+section h1, section h2 {
+    color: #2eb8b8; /* A feladatban megadott zöld szín */
+    text-transform: uppercase;
+    font-variant: small-caps; /* Kiskapitális */
+}
+
+/* Kép formázása */
+figure {
+    text-align: center;
+    margin: 20px 0;
+}
+
+figure img {
+    border-radius: 50%; /* Ovális alak */
+    border: 5px solid white; /* Fehér keret */
+    box-shadow: 0 0 10px rgba(0,0,0,0.2); /* Kis árnyék */
+    max-width: 100%;
+    height: auto;
+}
+
+figcaption {
+    background-color: #1f7a7a;
+    color: white;
+    padding: 5px 10px;
+    display: inline-block;
+    margin-top: -10px;
+    position: relative;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* --- JOBB OLDALI SÁV (ASIDE) --- */
+aside {
+    flex: 1; /* Arányos szélesség (keskenyebb) */
+    background-color: #ffffe6;
+    text-align: justify;
+    font-size: 85%;
+    padding: 12px;
+    color: black;
+    min-width: 150px;
+}
+
+aside a {
+    text-decoration: none;
+    color: #1f7a7a;
+    font-weight: bold;
+}
+
+aside a:hover {
+    background-color: #1f7a7a;
+    color: #ffffe6;
+}
+
+/* --- LÁBLÉC --- */
+footer {
+    background-color: #1f7a7a;
+    color: #ffffe6;
+    text-align: center;
+    padding: 15px;
+    font-family: 'Risque', cursive;
+    clear: both;
+}
+
+/* --- RESZPONZIVITÁS (Mobil nézet) --- */
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Egymás alá rendezés */
+    }
+
+    nav, main, aside {
+        width: 100%; /* Teljes szélesség */
+        flex: auto;
+    }
+
+    section {
+        /* Mobilon a keret felül és alul legyen, ne oldalt */
+        border-left: none;
+        border-right: none;
+        border-top: 2px dotted #1f7a7a;
+        border-bottom: 2px dotted #1f7a7a;
+    }
+
+    header h1 {
+        font-size: 300%; /* Kicsit kisebb betűméret mobilon */
+    }
+}
